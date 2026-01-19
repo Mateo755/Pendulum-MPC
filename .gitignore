@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Acados generated code
+c_generated_code/
+acados_ocp.json
+*.so
+*.o
+*.dylib
+
+# IDE
+.vscode/
+.idea/
+
+.venv/
