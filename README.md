@@ -27,15 +27,19 @@ Projekt zrealizowany w ramach zajęć ZNIMPRA. Celem było stworzenie symulacji 
 ## Instalacja i Uruchomienie (Docker)
 
 Projekt wykorzystuje środowisko Docker, aby zapewnić powtarzalność wyników i wyeliminować problemy z instalacją solvera Acados.
+Konfiguracja środowiska znajduje się w katalogu `docker/`, aby zachować porządek w projekcie.
+
+### Krok 0: Struktura projektu
+Upewnij się, że pliki z kodem (`.py`) są w głównym katalogu, a skrypty `.sh` w folderze `docker/`.
 
 ### Krok 1: Budowa obrazu (Build)
-Najpierw należy zbudować obraz Dockera. W tym procesie automatycznie pobierane są wszystkie zależności, kompilowany jest solver **Acados** oraz instalowane są biblioteki Pythona (MuJoCo, CasADi).
+Najpierw należy zbudować obraz Dockera. W tym procesie automatycznie pobierane są wszystkie zależności, kompilowany jest solver **Acados** oraz instalowane są biblioteki Pythona (MuJoCo, CasADi). Wejdź do katalogu `docker` i zbuduj obraz:
 
 ```bash
 ./build.sh
 ```
 ### Krok 2: Uruchomienie kontenera
-Po zbudowaniu obrazu uruchamiamy kontener. Skrypt ten montuje bieżący katalog z kodem do wnętrza kontenera, dzięki czemu zmiany w plikach na komputerze są widoczne w środku.
+Po zbudowaniu obrazu uruchamiamy kontener. Skrypt ten zamontuje on główny katalog projektu (piętro wyżej) do ścieżki /mpc w kontenerze, dzięki czemu zmiany w plikach na komputerze są widoczne w środku.
 
 ```bash
 ./run.sh
@@ -46,6 +50,11 @@ Logujemy się do działającego kontenera. Po wpisaniu tej komendy zostaniesz pr
 
 ```bash
 ./enter.sh
+```
+Po wejściu znajdziesz się w folderze /mpc. Aby zobaczyć swoje pliki z kodem, po prostu wpisz:
+
+```bash
+ls -l
 ```
 
 
